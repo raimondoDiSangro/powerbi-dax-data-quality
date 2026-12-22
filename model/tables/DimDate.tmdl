@@ -1,0 +1,91 @@
+/// Calendar dimension. Marked as the model's date table on the Date column.
+/// DayOfWeekNumber is ISO-style: 1 = Monday ... 7 = Sunday.
+table DimDate
+	dataCategory: Time
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		sourceColumn: DateKey
+		summarizeBy: none
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		sourceColumn: Date
+		summarizeBy: none
+
+	column Year
+		dataType: int64
+		formatString: 0
+		sourceColumn: Year
+		summarizeBy: none
+
+	column Quarter
+		dataType: string
+		sourceColumn: Quarter
+		summarizeBy: none
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		isHidden
+		sourceColumn: MonthNumber
+		summarizeBy: none
+
+	column MonthName
+		dataType: string
+		sortByColumn: MonthNumber
+		sourceColumn: MonthName
+		summarizeBy: none
+
+	column YearMonth
+		dataType: string
+		sourceColumn: YearMonth
+		summarizeBy: none
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		isHidden
+		sourceColumn: DayOfWeekNumber
+		summarizeBy: none
+
+	column DayName
+		dataType: string
+		sortByColumn: DayOfWeekNumber
+		sourceColumn: DayName
+		summarizeBy: none
+
+	column IsWeekend
+		dataType: int64
+		formatString: 0
+		sourceColumn: IsWeekend
+		summarizeBy: none
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/DimDate.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    TypedColumns = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {
+				            {"DateKey", Int64.Type},
+				            {"Date", type date},
+				            {"Year", Int64.Type},
+				            {"Quarter", type text},
+				            {"MonthNumber", Int64.Type},
+				            {"MonthName", type text},
+				            {"YearMonth", type text},
+				            {"DayOfWeekNumber", Int64.Type},
+				            {"DayName", type text},
+				            {"IsWeekend", Int64.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    TypedColumns

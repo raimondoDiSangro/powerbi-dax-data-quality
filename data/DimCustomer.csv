@@ -1,0 +1,251 @@
+CustomerKey,CustomerName,Segment,Region,City,Country,SignupDate
+1,Customer 0001,Enterprise,Southeast,Atlanta,United States,2024-07-13
+2,Customer 0002,Consumer,Southeast,Atlanta,United States,2022-07-17
+3,Customer 0003,Consumer,Northeast,Boston,United States,2022-08-24
+4,Customer 0004,Consumer,Southwest,Austin,United States,2024-05-11
+5,Customer 0005,Small Business,Northeast,Philadelphia,United States,2022-11-08
+6,Customer 0006,Enterprise,West,Denver,United States,2023-07-25
+7,Customer 0007,Small Business,West,Portland,United States,2023-07-21
+8,Customer 0008,Enterprise,Midwest,Minneapolis,United States,2023-02-09
+9,Customer 0009,Consumer,West,Denver,United States,2023-08-24
+10,Customer 0010,Consumer,West,Portland,United States,2023-03-27
+11,Customer 0011,Enterprise,Midwest,Chicago,United States,2022-11-16
+12,Customer 0012,Consumer,Southwest,Phoenix,United States,2022-02-05
+13,Customer 0013,Consumer,Southeast,Atlanta,United States,2022-11-10
+14,Customer 0014,Consumer,West,Denver,United States,2024-09-11
+15,Customer 0015,Consumer,Southwest,Austin,United States,2024-06-09
+16,Customer 0016,Small Business,Southeast,Miami,United States,2024-06-20
+17,Customer 0017,Consumer,Southwest,Dallas,United States,2024-06-03
+18,Customer 0018,Consumer,West,Denver,United States,2023-08-19
+19,Customer 0019,Consumer,Southwest,Dallas,United States,2022-02-16
+20,Customer 0020,Consumer,West,Portland,United States,2024-05-02
+21,Customer 0021,Consumer,West,Denver,United States,2022-11-28
+22,Customer 0022,Small Business,Northeast,Philadelphia,United States,2022-12-02
+23,Customer 0023,Consumer,Northeast,Philadelphia,United States,2023-03-30
+24,Customer 0024,Consumer,West,Portland,United States,2023-04-09
+25,Customer 0025,Consumer,Southwest,Dallas,United States,2022-09-01
+26,Customer 0026,Consumer,West,Seattle,United States,2022-07-28
+27,Customer 0027,Small Business,Southeast,Miami,United States,2023-03-16
+28,Customer 0028,Consumer,West,Denver,United States,2024-08-30
+29,Customer 0029,Consumer,Midwest,Minneapolis,United States,2023-11-06
+30,Customer 0030,Small Business,Southwest,Dallas,United States,2022-12-11
+31,Customer 0031,Consumer,West,Seattle,United States,2024-07-01
+32,Customer 0032,Consumer,Northeast,New York,United States,2022-10-20
+33,Customer 0033,Consumer,Midwest,Minneapolis,United States,2022-02-10
+34,Customer 0034,Consumer,West,Portland,United States,2024-08-04
+35,Customer 0035,Consumer,West,Seattle,United States,2023-05-11
+36,Customer 0036,Consumer,Southwest,Phoenix,United States,2022-09-11
+37,Customer 0037,Consumer,Midwest,Minneapolis,United States,2024-05-09
+38,Customer 0038,Consumer,Midwest,Columbus,United States,2024-04-21
+39,Customer 0039,Consumer,Northeast,Boston,United States,2022-08-17
+40,Customer 0040,Consumer,Midwest,Minneapolis,United States,2022-01-20
+41,Customer 0041,Consumer,Midwest,Columbus,United States,2022-12-29
+42,Customer 0042,Consumer,Midwest,Chicago,United States,2023-05-26
+43,Customer 0043,Consumer,Southeast,Charlotte,United States,2024-01-14
+44,Customer 0044,Consumer,West,Denver,United States,2024-07-04
+45,Customer 0045,Consumer,Southwest,Austin,United States,2024-09-20
+46,Customer 0046,Consumer,Midwest,Minneapolis,United States,2023-02-23
+47,Customer 0047,Consumer,West,Denver,United States,2023-08-02
+48,Customer 0048,Consumer,West,Seattle,United States,2022-05-11
+49,Customer 0049,Consumer,West,Portland,United States,2022-01-12
+50,Customer 0050,Consumer,Midwest,Chicago,United States,2023-07-09
+51,Customer 0051,Consumer,West,Denver,United States,2024-06-24
+52,Customer 0052,Small Business,West,Seattle,United States,2024-04-03
+53,Customer 0053,Enterprise,Midwest,Chicago,United States,2022-07-11
+54,Customer 0054,Consumer,Northeast,New York,United States,2022-04-11
+55,Customer 0055,Consumer,Southwest,Phoenix,United States,2023-09-15
+56,Customer 0056,Consumer,West,Portland,United States,2023-07-04
+57,Customer 0057,Consumer,Midwest,Columbus,United States,2024-05-02
+58,Customer 0058,Consumer,West,Portland,United States,2022-12-23
+59,Customer 0059,Consumer,Northeast,Philadelphia,United States,2024-03-11
+60,Customer 0060,Consumer,Southeast,Atlanta,United States,2024-06-10
+61,Customer 0061,Small Business,Southwest,Dallas,United States,2024-04-07
+62,Customer 0062,Small Business,Southeast,Atlanta,United States,2022-11-15
+63,Customer 0063,Consumer,Southwest,Dallas,United States,2023-12-07
+64,Customer 0064,Small Business,West,Denver,United States,2023-07-25
+65,Customer 0065,Small Business,Southeast,Charlotte,United States,2023-08-11
+66,Customer 0066,Consumer,Midwest,Chicago,United States,2022-03-01
+67,Customer 0067,Consumer,Northeast,New York,United States,2022-03-01
+68,Customer 0068,Consumer,Southeast,Atlanta,United States,2022-05-19
+69,Customer 0069,Small Business,Midwest,Minneapolis,United States,2023-10-02
+70,Customer 0070,Consumer,Southwest,Phoenix,United States,2023-09-15
+71,Customer 0071,Consumer,Southeast,Charlotte,United States,2024-02-17
+72,Customer 0072,Enterprise,Midwest,Minneapolis,United States,2023-09-08
+73,Customer 0073,Consumer,Southeast,Miami,United States,2023-08-29
+74,Customer 0074,Consumer,Northeast,Boston,United States,2022-07-19
+75,Customer 0075,Small Business,West,Denver,United States,2023-10-03
+76,Customer 0076,Small Business,Midwest,Chicago,United States,2022-09-25
+77,Customer 0077,Small Business,Southwest,Phoenix,United States,2023-06-12
+78,Customer 0078,Small Business,Midwest,Minneapolis,United States,2023-07-11
+79,Customer 0079,Small Business,Southwest,Austin,United States,2023-04-04
+80,Customer 0080,Small Business,West,Portland,United States,2024-02-21
+81,Customer 0081,Small Business,Northeast,New York,United States,2023-03-21
+82,Customer 0082,Consumer,Southwest,Dallas,United States,2023-10-16
+83,Customer 0083,Consumer,Northeast,New York,United States,2023-05-22
+84,Customer 0084,Enterprise,Southeast,Charlotte,United States,2024-06-22
+85,Customer 0085,Enterprise,Southeast,Miami,United States,2023-07-18
+86,Customer 0086,Small Business,West,Seattle,United States,2022-12-04
+87,Customer 0087,Consumer,Southwest,Dallas,United States,2024-09-11
+88,Customer 0088,Consumer,Southeast,Charlotte,United States,2024-01-25
+89,Customer 0089,Enterprise,Midwest,Columbus,United States,2023-12-20
+90,Customer 0090,Consumer,Northeast,Philadelphia,United States,2024-04-21
+91,Customer 0091,Consumer,Southwest,Austin,United States,2023-04-07
+92,Customer 0092,Small Business,West,Portland,United States,2022-05-21
+93,Customer 0093,Consumer,Southeast,Atlanta,United States,2024-07-07
+94,Customer 0094,Consumer,Southwest,Austin,United States,2023-11-29
+95,Customer 0095,Small Business,Southeast,Miami,United States,2022-07-20
+96,Customer 0096,Consumer,Southeast,Miami,United States,2022-11-24
+97,Customer 0097,Small Business,West,Portland,United States,2022-02-21
+98,Customer 0098,Small Business,Southwest,Dallas,United States,2022-07-07
+99,Customer 0099,Enterprise,Midwest,Minneapolis,United States,2023-04-17
+100,Customer 0100,Consumer,Southeast,Atlanta,United States,2023-03-19
+101,Customer 0101,Consumer,Southwest,Phoenix,United States,2024-06-11
+102,Customer 0102,Small Business,Northeast,New York,United States,2023-01-04
+103,Customer 0103,Consumer,Southeast,Charlotte,United States,2022-05-24
+104,Customer 0104,Enterprise,Southeast,Atlanta,United States,2024-05-08
+105,Customer 0105,Consumer,West,Denver,United States,2023-06-22
+106,Customer 0106,Consumer,Southwest,Dallas,United States,2024-08-13
+107,Customer 0107,Consumer,West,Portland,United States,2024-04-28
+108,Customer 0108,Consumer,West,Portland,United States,2023-10-21
+109,Customer 0109,Small Business,West,Denver,United States,2022-04-20
+110,Customer 0110,Small Business,West,Denver,United States,2023-08-19
+111,Customer 0111,Small Business,Southeast,Miami,United States,2022-09-09
+112,Customer 0112,Consumer,Northeast,New York,United States,2022-08-25
+113,Customer 0113,Small Business,Midwest,Minneapolis,United States,2022-09-16
+114,Customer 0114,Consumer,West,Seattle,United States,2022-03-03
+115,Customer 0115,Consumer,Midwest,Columbus,United States,2022-09-10
+116,Customer 0116,Small Business,Southwest,Dallas,United States,2024-01-29
+117,Customer 0117,Consumer,Southwest,Dallas,United States,2024-07-30
+118,Customer 0118,Small Business,Southwest,Dallas,United States,2022-02-02
+119,Customer 0119,Consumer,West,Denver,United States,2022-05-11
+120,Customer 0120,Consumer,Southwest,Dallas,United States,2024-03-01
+121,Customer 0121,Consumer,Northeast,Philadelphia,United States,2024-05-11
+122,Customer 0122,Consumer,Southwest,Phoenix,United States,2024-05-28
+123,Customer 0123,Small Business,Southwest,Dallas,United States,2022-05-30
+124,Customer 0124,Enterprise,Southwest,Dallas,United States,2024-08-09
+125,Customer 0125,Consumer,Midwest,Chicago,United States,2022-09-20
+126,Customer 0126,Small Business,Southwest,Austin,United States,2023-04-09
+127,Customer 0127,Consumer,West,Seattle,United States,2023-01-13
+128,Customer 0128,Enterprise,Southeast,Miami,United States,2023-09-07
+129,Customer 0129,Consumer,West,Portland,United States,2024-03-24
+130,Customer 0130,Consumer,Southwest,Phoenix,United States,2022-12-12
+131,Customer 0131,Consumer,Midwest,Chicago,United States,2022-12-22
+132,Customer 0132,Small Business,Northeast,Philadelphia,United States,2022-08-11
+133,Customer 0133,Enterprise,Midwest,Chicago,United States,2022-05-05
+134,Customer 0134,Consumer,Northeast,Philadelphia,United States,2022-07-06
+135,Customer 0135,Consumer,Southwest,Dallas,United States,2024-09-04
+136,Customer 0136,Consumer,Southwest,Austin,United States,2024-01-24
+137,Customer 0137,Consumer,Southwest,Austin,United States,2023-06-09
+138,Customer 0138,Consumer,Southwest,Austin,United States,2023-01-06
+139,Customer 0139,Consumer,Southwest,Dallas,United States,2024-01-20
+140,Customer 0140,Small Business,Midwest,Columbus,United States,2024-06-24
+141,Customer 0141,Consumer,West,Portland,United States,2022-01-02
+142,Customer 0142,Consumer,Southwest,Austin,United States,2022-11-03
+143,Customer 0143,Consumer,Southwest,Austin,United States,2022-10-09
+144,Customer 0144,Small Business,West,Seattle,United States,2022-12-10
+145,Customer 0145,Small Business,Southeast,Atlanta,United States,2024-04-12
+146,Customer 0146,Small Business,West,Denver,United States,2022-12-21
+147,Customer 0147,Consumer,Southwest,Austin,United States,2023-02-20
+148,Customer 0148,Small Business,Southwest,Austin,United States,2023-03-31
+149,Customer 0149,Consumer,West,Portland,United States,2023-05-28
+150,Customer 0150,Enterprise,Southwest,Phoenix,United States,2023-01-14
+151,Customer 0151,Consumer,Southwest,Austin,United States,2022-07-11
+152,Customer 0152,Small Business,Northeast,Boston,United States,2022-07-21
+153,Customer 0153,Consumer,West,Denver,United States,2023-05-24
+154,Customer 0154,Consumer,West,Portland,United States,2024-04-12
+155,Customer 0155,Small Business,Southwest,Dallas,United States,2023-08-27
+156,Customer 0156,Enterprise,Southeast,Atlanta,United States,2022-12-13
+157,Customer 0157,Small Business,Southeast,Charlotte,United States,2022-06-17
+158,Customer 0158,Small Business,West,Denver,United States,2022-10-09
+159,Customer 0159,Small Business,Southwest,Phoenix,United States,2022-08-21
+160,Customer 0160,Consumer,Northeast,New York,United States,2024-09-10
+161,Customer 0161,Consumer,Northeast,New York,United States,2022-07-05
+162,Customer 0162,Consumer,West,Seattle,United States,2023-03-02
+163,Customer 0163,Consumer,Midwest,Chicago,United States,2024-04-11
+164,Customer 0164,Consumer,Southeast,Atlanta,United States,2022-05-22
+165,Customer 0165,Consumer,Northeast,Boston,United States,2022-12-24
+166,Customer 0166,Small Business,West,Portland,United States,2022-04-08
+167,Customer 0167,Consumer,Northeast,New York,United States,2023-10-24
+168,Customer 0168,Small Business,Southwest,Phoenix,United States,2024-02-13
+169,Customer 0169,Small Business,Southwest,Austin,United States,2024-05-22
+170,Customer 0170,Small Business,Midwest,Chicago,United States,2024-02-27
+171,Customer 0171,Consumer,Midwest,Chicago,United States,2022-12-11
+172,Customer 0172,Consumer,Southeast,Charlotte,United States,2022-08-17
+173,Customer 0173,Consumer,West,Seattle,United States,2023-11-22
+174,Customer 0174,Consumer,West,Seattle,United States,2023-09-14
+175,Customer 0175,Enterprise,Northeast,New York,United States,2022-07-22
+176,Customer 0176,Consumer,Southeast,Atlanta,United States,2023-10-09
+177,Customer 0177,Enterprise,Southwest,Austin,United States,2024-04-10
+178,Customer 0178,Consumer,Midwest,Minneapolis,United States,2023-08-02
+179,Customer 0179,Consumer,Southeast,Atlanta,United States,2024-05-17
+180,Customer 0180,Consumer,West,Seattle,United States,2022-10-27
+181,Customer 0181,Consumer,Southwest,Dallas,United States,2022-04-30
+182,Customer 0182,Consumer,Northeast,Boston,United States,2024-09-09
+183,Customer 0183,Consumer,Southwest,Dallas,United States,2024-09-03
+184,Customer 0184,Small Business,West,Denver,United States,2022-05-13
+185,Customer 0185,Consumer,West,Seattle,United States,2022-07-15
+186,Customer 0186,Small Business,Southeast,Miami,United States,2022-02-03
+187,Customer 0187,Consumer,Southwest,Austin,United States,2022-12-09
+188,Customer 0188,Consumer,Southwest,Dallas,United States,2022-07-04
+189,Customer 0189,Consumer,Northeast,New York,United States,2022-06-27
+190,Customer 0190,Small Business,Southwest,Dallas,United States,2022-12-07
+191,Customer 0191,Small Business,Southeast,Charlotte,United States,2024-03-13
+192,Customer 0192,Small Business,Southwest,Dallas,United States,2022-12-23
+193,Customer 0193,Small Business,Northeast,New York,United States,2022-01-04
+194,Customer 0194,Enterprise,Southwest,Austin,United States,2023-06-22
+195,Customer 0195,Consumer,Southeast,Atlanta,United States,2022-10-27
+196,Customer 0196,Consumer,Southeast,Charlotte,United States,2024-01-02
+197,Customer 0197,Consumer,Northeast,Boston,United States,2023-06-21
+198,Customer 0198,Consumer,Southwest,Dallas,United States,2024-05-03
+199,Customer 0199,Consumer,Northeast,New York,United States,2022-07-20
+200,Customer 0200,Consumer,Southwest,Dallas,United States,2022-09-29
+201,Customer 0201,Consumer,Southwest,Dallas,United States,2024-03-03
+202,Customer 0202,Small Business,Northeast,Boston,United States,2024-07-03
+203,Customer 0203,Small Business,Southeast,Charlotte,United States,2024-02-28
+204,Customer 0204,Small Business,Southwest,Phoenix,United States,2022-08-18
+205,Customer 0205,Consumer,Midwest,Chicago,United States,2023-09-05
+206,Customer 0206,Consumer,Southwest,Dallas,United States,2022-12-10
+207,Customer 0207,Small Business,Midwest,Columbus,United States,2022-10-18
+208,Customer 0208,Small Business,Southwest,Austin,United States,2022-08-09
+209,Customer 0209,Consumer,West,Denver,United States,2024-03-29
+210,Customer 0210,Consumer,Northeast,Philadelphia,United States,2024-04-06
+211,Customer 0211,Consumer,Southwest,Austin,United States,2022-10-28
+212,Customer 0212,Enterprise,Midwest,Columbus,United States,2022-12-20
+213,Customer 0213,Small Business,Northeast,Boston,United States,2022-02-17
+214,Customer 0214,Consumer,Northeast,Boston,United States,2024-08-01
+215,Customer 0215,Consumer,Northeast,New York,United States,2023-08-06
+216,Customer 0216,Consumer,Southwest,Phoenix,United States,2023-08-05
+217,Customer 0217,Small Business,West,Seattle,United States,2023-01-30
+218,Customer 0218,Small Business,Northeast,New York,United States,2023-07-11
+219,Customer 0219,Small Business,West,Denver,United States,2022-06-20
+220,Customer 0220,Consumer,Southeast,Miami,United States,2022-01-04
+221,Customer 0221,Consumer,Northeast,Boston,United States,2022-06-03
+222,Customer 0222,Consumer,Southeast,Atlanta,United States,2024-01-11
+223,Customer 0223,Small Business,Southeast,Miami,United States,2022-02-17
+224,Customer 0224,Consumer,Southeast,Charlotte,United States,2023-10-08
+225,Customer 0225,Small Business,Northeast,Philadelphia,United States,2022-01-19
+226,Customer 0226,Consumer,Southeast,Miami,United States,2024-05-27
+227,Customer 0227,Small Business,Southwest,Austin,United States,2022-09-05
+228,Customer 0228,Consumer,Midwest,Minneapolis,United States,2022-11-08
+229,Customer 0229,Consumer,Southwest,Phoenix,United States,2022-08-26
+230,Customer 0230,Consumer,West,Seattle,United States,2022-02-26
+231,Customer 0231,Small Business,West,Portland,United States,2022-08-07
+232,Customer 0232,Consumer,West,Seattle,United States,2024-08-16
+233,Customer 0233,Consumer,Southwest,Austin,United States,2024-05-10
+234,Customer 0234,Small Business,West,Denver,United States,2022-02-11
+235,Customer 0235,Small Business,West,Denver,United States,2023-11-24
+236,Customer 0236,Consumer,Midwest,Chicago,United States,2024-04-09
+237,Customer 0237,Consumer,Midwest,Chicago,United States,2023-05-20
+238,Customer 0238,Enterprise,Northeast,New York,United States,2023-05-06
+239,Customer 0239,Consumer,West,Portland,United States,2024-03-21
+240,Customer 0240,Small Business,Southeast,Miami,United States,2022-06-25
+241,Customer 0241,Consumer,Southwest,Dallas,United States,2022-12-24
+242,Customer 0242,Consumer,Midwest,Columbus,United States,2023-06-20
+243,Customer 0243,Small Business,Midwest,Chicago,United States,2022-03-15
+244,Customer 0244,Consumer,Southeast,Miami,United States,2022-11-25
+245,Customer 0245,Small Business,Midwest,Chicago,United States,2022-08-07
+246,Customer 0246,Consumer,Southeast,Charlotte,United States,2022-07-02
+247,Customer 0247,Enterprise,Midwest,Columbus,United States,2023-04-19
+248,Customer 0248,Small Business,Southwest,Dallas,United States,2022-08-26
+249,Customer 0249,Enterprise,Southwest,Dallas,United States,2024-04-10
+250,Customer 0250,Consumer,Midwest,Chicago,United States,2023-09-15

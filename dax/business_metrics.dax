@@ -1,0 +1,78 @@
+// Business metrics
+// Base aggregations and ratios for the FactSales star schema.
+// Display folder: Business Metrics
+
+
+// Net sales after discount. The additive base measure every other
+// sales measure builds on.
+Net Sales =
+SUM ( FactSales[NetAmount] )
+
+
+// Cost of goods sold.
+Total Cost =
+SUM ( FactSales[CostAmount] )
+
+
+Gross Margin =
+[Net Sales] - [Total Cost]
+
+
+// DIVIDE returns BLANK instead of an error when the denominator is
+// zero or blank, so empty filter contexts show an empty cell.
+Gross Margin % =
+DIVIDE ( [Gross Margin], [Net Sales] )
+
+
+// Units sold.
+Total Quantity =
+SUM ( FactSales[Quantity] )
+
+
+// Distinct orders, not lines: an order can have several lines.
+Order Count =
+DISTINCTCOUNT ( FactSales[OrderNumber] )
+
+
+Sales Lines =
+COUNTROWS ( FactSales )
+
+
+Average Order Value =
+DIVIDE ( [Net Sales], [Order Count] )
+
+
+// Share of the grand total. REMOVEFILTERS() clears every filter,
+// including slicers, so the denominator is always the overall total.
+Net Sales % of Grand Total =
+DIVIDE (
+    [Net Sales],
+    CALCULATE ( [Net Sales], REMOVEFILTERS () )
+)
+
+
+// Share of the region total. Only the customer-level filters are
+// removed, so a Region filter (and any date filter) stays in place.
+// Use this when a visual lists customers inside a region.
+Net Sales % of Region =
+DIVIDE (
+    [Net Sales],
+    CALCULATE ( [Net Sales], REMOVEFILTERS ( DimCustomer[CustomerName] ), REMOVEFILTERS ( DimCustomer[Segment] ) )
+)
+
+
+// Share of the segment total across regions.
+Net Sales % of Segment =
+DIVIDE (
+    [Net Sales],
+    CALCULATE ( [Net Sales], REMOVEFILTERS ( DimCustomer[Region] ), REMOVEFILTERS ( DimCustomer[City] ) )
+)
+
+
+// Customers who placed at least one order in the current context.
+Active Customers =
+DISTINCTCOUNT ( FactSales[CustomerKey] )
+
+
+Net Sales per Active Customer =
+DIVIDE ( [Net Sales], [Active Customers] )

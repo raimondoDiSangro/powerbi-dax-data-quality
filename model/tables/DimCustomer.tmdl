@@ -1,0 +1,63 @@
+/// Customer dimension, one row per customer.
+table DimCustomer
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		isKey
+		isHidden
+		sourceColumn: CustomerKey
+		summarizeBy: none
+
+	column CustomerName
+		dataType: string
+		sourceColumn: CustomerName
+		summarizeBy: none
+
+	column Segment
+		dataType: string
+		sourceColumn: Segment
+		summarizeBy: none
+
+	column Region
+		dataType: string
+		sourceColumn: Region
+		summarizeBy: none
+
+	column City
+		dataType: string
+		sourceColumn: City
+		summarizeBy: none
+
+	column Country
+		dataType: string
+		sourceColumn: Country
+		summarizeBy: none
+
+	column SignupDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		sourceColumn: SignupDate
+		summarizeBy: none
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/DimCustomer.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    TypedColumns = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {
+				            {"CustomerKey", Int64.Type},
+				            {"CustomerName", type text},
+				            {"Segment", type text},
+				            {"Region", type text},
+				            {"City", type text},
+				            {"Country", type text},
+				            {"SignupDate", type date}
+				        },
+				        "en-US"
+				    )
+				in
+				    TypedColumns

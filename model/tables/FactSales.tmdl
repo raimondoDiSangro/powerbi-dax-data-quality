@@ -1,0 +1,97 @@
+/// Sales fact table. Grain: one row per order line (OrderNumber + LineNumber).
+/// Measures from the dax/ folder can be added to this table.
+table FactSales
+
+	column SalesLineKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		sourceColumn: SalesLineKey
+		summarizeBy: none
+
+	column OrderNumber
+		dataType: string
+		sourceColumn: OrderNumber
+		summarizeBy: none
+
+	column LineNumber
+		dataType: int64
+		formatString: 0
+		isHidden
+		sourceColumn: LineNumber
+		summarizeBy: none
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		sourceColumn: DateKey
+		summarizeBy: none
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		isHidden
+		sourceColumn: CustomerKey
+		summarizeBy: none
+
+	column ProductCategory
+		dataType: string
+		sourceColumn: ProductCategory
+		summarizeBy: none
+
+	column Quantity
+		dataType: int64
+		formatString: #,##0
+		sourceColumn: Quantity
+		summarizeBy: sum
+
+	column UnitPrice
+		dataType: decimal
+		formatString: #,##0.00
+		sourceColumn: UnitPrice
+		summarizeBy: none
+
+	column DiscountPct
+		dataType: decimal
+		formatString: 0%
+		sourceColumn: DiscountPct
+		summarizeBy: none
+
+	column NetAmount
+		dataType: decimal
+		formatString: #,##0.00
+		sourceColumn: NetAmount
+		summarizeBy: sum
+
+	column CostAmount
+		dataType: decimal
+		formatString: #,##0.00
+		sourceColumn: CostAmount
+		summarizeBy: sum
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/FactSales.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    TypedColumns = Table.TransformColumnTypes(
+				        PromotedHeaders,
+				        {
+				            {"SalesLineKey", Int64.Type},
+				            {"OrderNumber", type text},
+				            {"LineNumber", Int64.Type},
+				            {"DateKey", Int64.Type},
+				            {"CustomerKey", Int64.Type},
+				            {"ProductCategory", type text},
+				            {"Quantity", Int64.Type},
+				            {"UnitPrice", Currency.Type},
+				            {"DiscountPct", type number},
+				            {"NetAmount", Currency.Type},
+				            {"CostAmount", Currency.Type}
+				        },
+				        "en-US"
+				    )
+				in
+				    TypedColumns

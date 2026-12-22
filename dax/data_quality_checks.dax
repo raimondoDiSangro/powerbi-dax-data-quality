@@ -1,0 +1,144 @@
+// Data-quality checks
+// Measures for a model-health page or a refresh validation report.
+// Each "Flag" measure returns 1 when the problem is present, 0 otherwise,
+// so flags can drive conditional formatting or alerting.
+// Display folder: Data Quality
+
+
+// ---- Freshness / stale-data watermark -------------------------------
+
+// Latest order date present in the fact table, ignoring report filters.
+Last Sales Date =
+CALCULATE (
+    MAX ( DimDate[Date] ),
+    REMOVEFILTERS (),
+    FactSales
+)
+
+
+// Days between the latest sale and today. Replace TODAY () with a
+// fixed "as of" date when validating historical snapshots.
+Data Age (Days) =
+VAR _Last = [Last Sales Date]
+RETURN
+    IF ( NOT ISBLANK ( _Last ), DATEDIFF ( _Last, TODAY (), DAY ) )
+
+
+// 1 when the model has no sales, or the latest sale is older than the
+// tolerated lag. For a daily refresh, 2 days allows for weekends and
+// late upstream loads; adjust Data Age (Days) threshold as needed.
+Stale Data Flag =
+VAR _MaxLagDays = 2
+VAR _Age = [Data Age (Days)]
+RETURN
+    IF ( ISBLANK ( _Age ) || _Age > _MaxLagDays, 1, 0 )
+
+
+// ---- Blank key detection ---------------------------------------------
+
+// Fact rows with no date key.
+Blank Date Key Rows =
+COALESCE (
+    CALCULATE (
+        COUNTROWS ( FactSales ),
+        REMOVEFILTERS (),
+        KEEPFILTERS ( ISBLANK ( FactSales[DateKey] ) )
+    ),
+    0
+)
+
+
+// Fact rows with no customer key.
+Blank Customer Key Rows =
+COALESCE (
+    CALCULATE (
+        COUNTROWS ( FactSales ),
+        REMOVEFILTERS (),
+        KEEPFILTERS ( ISBLANK ( FactSales[CustomerKey] ) )
+    ),
+    0
+)
+
+
+Blank Key Flag =
+IF ( [Blank Date Key Rows] + [Blank Customer Key Rows] > 0, 1, 0 )
+
+
+// ---- Referential integrity -------------------------------------------
+
+// Distinct non-blank customer keys in the fact table that do not exist
+// in DimCustomer. When a relationship is in place, Power BI maps these
+// rows to the hidden blank member of the dimension, so they appear as
+// "(Blank)" in visuals grouped by customer attributes.
+Orphan Customer Keys =
+VAR _FactKeys =
+    FILTER (
+        CALCULATETABLE ( VALUES ( FactSales[CustomerKey] ), REMOVEFILTERS () ),
+        NOT ISBLANK ( FactSales[CustomerKey] )
+    )
+VAR _DimKeys =
+    CALCULATETABLE ( VALUES ( DimCustomer[CustomerKey] ), REMOVEFILTERS () )
+RETURN
+    COUNTROWS ( EXCEPT ( _FactKeys, _DimKeys ) ) + 0
+
+
+Orphan Date Keys =
+VAR _FactKeys =
+    FILTER (
+        CALCULATETABLE ( VALUES ( FactSales[DateKey] ), REMOVEFILTERS () ),
+        NOT ISBLANK ( FactSales[DateKey] )
+    )
+VAR _DimKeys =
+    CALCULATETABLE ( VALUES ( DimDate[DateKey] ), REMOVEFILTERS () )
+RETURN
+    COUNTROWS ( EXCEPT ( _FactKeys, _DimKeys ) ) + 0
+
+
+// ---- Duplicate grain detection ---------------------------------------
+
+// The declared grain is one row per SalesLineKey. Any difference
+// between row count and distinct keys means duplicated lines.
+Duplicate Sales Line Keys =
+CALCULATE (
+    COUNTROWS ( FactSales ) - DISTINCTCOUNT ( FactSales[SalesLineKey] ),
+    REMOVEFILTERS ()
+) + 0
+
+
+// Same test on the business grain (OrderNumber + LineNumber), which
+// catches duplicates even when a surrogate key was regenerated.
+Duplicate Order Lines =
+VAR _All = CALCULATETABLE ( FactSales, REMOVEFILTERS () )
+VAR _Grain =
+    SUMMARIZE ( _All, FactSales[OrderNumber], FactSales[LineNumber] )
+RETURN
+    COUNTROWS ( _All ) - COUNTROWS ( _Grain )
+
+
+// Dimension keys must be unique on the one side of a relationship.
+Duplicate Customer Keys =
+CALCULATE (
+    COUNTROWS ( DimCustomer ) - DISTINCTCOUNT ( DimCustomer[CustomerKey] ),
+    REMOVEFILTERS ()
+) + 0
+
+
+// ---- Overall status --------------------------------------------------
+
+Data Quality Issues =
+[Blank Date Key Rows]
+    + [Blank Customer Key Rows]
+    + [Orphan Customer Keys]
+    + [Orphan Date Keys]
+    + [Duplicate Sales Line Keys]
+    + [Duplicate Order Lines]
+    + [Duplicate Customer Keys]
+
+
+Data Quality Status =
+SWITCH (
+    TRUE (),
+    [Data Quality Issues] > 0, "FAIL",
+    [Stale Data Flag] = 1, "STALE",
+    "PASS"
+)

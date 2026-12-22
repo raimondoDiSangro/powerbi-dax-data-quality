@@ -1,0 +1,11 @@
+/// Star-schema relationships: fact on the many side (fromColumn),
+/// dimension on the one side (toColumn). Both are single-direction,
+/// so filters flow from the dimensions into FactSales and never back.
+
+relationship 4b1e6c2a-9d3f-4a71-8c05-2f7e9b1d6a30
+	fromColumn: FactSales.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 9c7a2d5e-1f84-4b36-a2d9-6e0b3c8f5a17
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey

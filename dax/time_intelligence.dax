@@ -1,0 +1,77 @@
+// Time intelligence
+// Requires DimDate to be marked as a date table and to contain a
+// contiguous range of dates (no gaps), covering every fact date.
+// Display folder: Time Intelligence
+
+
+// Month to date, quarter to date and year to date.
+Net Sales MTD =
+TOTALMTD ( [Net Sales], DimDate[Date] )
+
+
+Net Sales QTD =
+TOTALQTD ( [Net Sales], DimDate[Date] )
+
+
+Net Sales YTD =
+TOTALYTD ( [Net Sales], DimDate[Date] )
+
+
+// Same period last year, at the grain of the current context
+// (day, month, quarter or year).
+Net Sales PY =
+CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+
+Net Sales YTD PY =
+CALCULATE ( [Net Sales YTD], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+
+// Year-over-year change. When there is no prior-year value the result
+// is BLANK rather than equal to current sales, which avoids showing a
+// misleading change for the first year of data.
+Net Sales YoY =
+VAR _Current = [Net Sales]
+VAR _Prior = [Net Sales PY]
+RETURN
+    IF ( NOT ISBLANK ( _Prior ), _Current - _Prior )
+
+
+Net Sales YoY % =
+DIVIDE ( [Net Sales YoY], [Net Sales PY] )
+
+
+Net Sales YTD YoY % =
+VAR _Current = [Net Sales YTD]
+VAR _Prior = [Net Sales YTD PY]
+RETURN
+    DIVIDE ( _Current - _Prior, _Prior )
+
+
+// Previous month, useful for month-over-month comparisons in a
+// monthly matrix.
+Net Sales PM =
+CALCULATE ( [Net Sales], DATEADD ( DimDate[Date], -1, MONTH ) )
+
+
+Net Sales MoM % =
+DIVIDE ( [Net Sales] - [Net Sales PM], [Net Sales PM] )
+
+
+// Rolling 3-month total ending on the last visible date.
+Net Sales Rolling 3M =
+VAR _LastDate = MAX ( DimDate[Date] )
+VAR _FirstDate = EDATE ( _LastDate, -3 ) + 1
+RETURN
+    CALCULATE (
+        [Net Sales],
+        DATESBETWEEN ( DimDate[Date], _FirstDate, _LastDate )
+    )
+
+
+// Average daily sales over the days that are in context.
+Average Daily Net Sales =
+AVERAGEX (
+    VALUES ( DimDate[Date] ),
+    [Net Sales]
+)

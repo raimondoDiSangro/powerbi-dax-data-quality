@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Power BI local files
+*.pbix
+.pbi/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
